@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATTLE DOMINION — Enter the Arena</title>
+  <meta name="description" content="Battle Dominion: A futuristic battle games arena. Enter the arena, survive the chaos, and dominate the leaderboard." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════ LOADING SCREEN ═══════════ -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="energy-ring"></div>
+    <div class="energy-ring"></div>
+    <div class="energy-ring"></div>
+    <div class="loading-logo">BATTLE DOMINION</div>
+    <div class="loading-bar-track">
+      <div class="loading-bar-fill" id="loadingBar"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ NAVIGATION ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">⚔ BATTLE DOMINION</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#game-modes">Game Modes</a></li>
+      <li><a href="#weapons">Arsenal</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════ HERO SECTION ═══════════ -->
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <h1 class="hero-title float-element">BATTLE DOMINION</h1>
+      <p class="hero-subtitle">Enter the Arena. Survive the Chaos.</p>
+      <button class="btn-play" id="btnPlay">⚔ PLAY NOW</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ ENERGY DIVIDER ═══════════ -->
+  <div class="energy-divider"></div>
+
+  <!-- ═══════════ GAME MODES ═══════════ -->
+  <section class="game-modes" id="game-modes">
+    <div class="smoke-overlay"></div>
+    <h2 class="section-title reveal">Choose Your Battle</h2>
+    <p class="section-subtitle reveal">Select a game mode and prove your dominance</p>
+
+    <div class="game-grid">
+      <!-- Card 1 -->
+      <div class="game-card reveal" data-delay="0">
+        <div class="game-card-img deathmatch">
+          <div style="position:relative;z-index:1;padding:50px 20px;text-align:center;">
+            <span style="font-size:3.5rem;">💀</span>
+            <div style="font-family:var(--font-title);font-size:1.1rem;letter-spacing:2px;margin-top:12px;color:#fff;">DEATHMATCH</div>
+          </div>
+        </div>
+        <div class="spark-overlay"></div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Deathmatch</h3>
+          <p class="game-card-desc">Free-for-all chaos. Last warrior standing claims glory. No allies, no mercy.</p>
+          <span class="game-card-tag tag-red">BRUTAL</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="game-card reveal" data-delay="100">
+        <div class="game-card-img team-battle">
+          <div style="position:relative;z-index:1;padding:50px 20px;text-align:center;">
+            <span style="font-size:3.5rem;">⚔️</span>
+            <div style="font-family:var(--font-title);font-size:1.1rem;letter-spacing:2px;margin-top:12px;color:#fff;">TEAM WARFARE</div>
+          </div>
+        </div>
+        <div class="spark-overlay"></div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Team Warfare</h3>
+          <p class="game-card-desc">Tactical squad combat. Coordinate strikes and demolish the enemy team.</p>
+          <span class="game-card-tag tag-blue">STRATEGIC</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="game-card reveal" data-delay="200">
+        <div class="game-card-img survival">
+          <div style="position:relative;z-index:1;padding:50px 20px;text-align:center;">
+            <span style="font-size:3.5rem;">🌑</span>
+            <div style="font-family:var(--font-title);font-size:1.1rem;letter-spacing:2px;margin-top:12px;color:#fff;">SURVIVAL</div>
+          </div>
+        </div>
+        <div class="spark-overlay"></div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Survival</h3>
+          <p class="game-card-desc">Endless waves of relentless enemies. How long can you endure the onslaught?</p>
+          <span class="game-card-tag tag-purple">INTENSE</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="game-card reveal" data-delay="300">
+        <div class="game-card-img boss-fight">
+          <div style="position:relative;z-index:1;padding:50px 20px;text-align:center;">
+            <span style="font-size:3.5rem;">🐉</span>
+            <div style="font-family:var(--font-title);font-size:1.1rem;letter-spacing:2px;margin-top:12px;color:#fff;">BOSS RAID</div>
+          </div>
+        </div>
+        <div class="spark-overlay"></div>
+        <div class="game-card-body">
+          <h3 class="game-card-title">Boss Raid</h3>
+          <p class="game-card-desc">Face colossal titans with your squad. Epic loot awaits those who conquer.</p>
+          <span class="game-card-tag tag-orange">EPIC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="energy-divider"></div>
+
+  <!-- ═══════════ WEAPONS & POWERS ═══════════ -->
+  <section class="weapons" id="weapons">
+    <div class="smoke-overlay"></div>
+    <h2 class="section-title reveal">Arsenal &amp; Powers</h2>
+    <p class="section-subtitle reveal">Master your weapons — crush your foes</p>
+
+    <div class="weapons-grid">
+      <div class="weapon-card reveal float-element">
+        <div class="weapon-icon">🗡️</div>
+        <div class="weapon-name">Plasma Blade</div>
+        <div class="weapon-type">Melee</div>
+        <div class="slash-effect"></div>
+      </div>
+
+      <div class="weapon-card reveal float-element">
+        <div class="weapon-icon">🔫</div>
+        <div class="weapon-name">Photon Rifle</div>
+        <div class="weapon-type">Ranged</div>
+        <div class="slash-effect"></div>
+      </div>
+
+      <div class="weapon-card reveal float-element">
+        <div class="weapon-icon">🛡️</div>
+        <div class="weapon-name">Nano Shield</div>
+        <div class="weapon-type">Defense</div>
+        <div class="slash-effect"></div>
+      </div>
+
+      <div class="weapon-card reveal float-element">
+        <div class="weapon-icon">💣</div>
+        <div class="weapon-name">Void Grenade</div>
+        <div class="weapon-type">Explosive</div>
+        <div class="slash-effect"></div>
+      </div>
+
+      <div class="weapon-card reveal float-element">
+        <div class="weapon-icon">⚡</div>
+        <div class="weapon-name">Thunder Arc</div>
+        <div class="weapon-type">Energy</div>
+        <div class="slash-effect"></div>
+      </div>
+
+      <div class="weapon-card reveal float-element">
+        <div class="weapon-icon">🔥</div>
+        <div class="weapon-name">Inferno Gauntlet</div>
+        <div class="weapon-type">Elemental</div>
+        <div class="slash-effect"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="energy-divider"></div>
+
+  <!-- ═══════════ LEADERBOARD ═══════════ -->
+  <section class="leaderboard" id="leaderboard">
+    <div class="smoke-overlay"></div>
+    <h2 class="section-title reveal">Hall of Champions</h2>
+    <p class="section-subtitle reveal">The fiercest warriors across all arenas</p>
+
+    <div class="leaderboard-table reveal">
+      <!-- Header -->
+      <div class="lb-row lb-header">
+        <div>Rank</div>
+        <div>Player</div>
+        <div>Score</div>
+        <div>Wins</div>
+      </div>
+      <!-- Rows populated by JS -->
+      <div id="leaderboardRows"></div>
+    </div>
+  </section>
+
+  <div class="energy-divider"></div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="footer-brand">⚔ BATTLE DOMINION</div>
+    <div class="footer-socials">
+      <a href="#" aria-label="Discord">🎮</a>
+      <a href="#" aria-label="Twitter">🐦</a>
+      <a href="#" aria-label="YouTube">📺</a>
+      <a href="#" aria-label="Twitch">🟣</a>
+      <a href="#" aria-label="Reddit">🔴</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Battle Dominion. All rights reserved. Enter the arena.</p>
+  </footer>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
